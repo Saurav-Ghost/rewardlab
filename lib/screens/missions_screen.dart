@@ -28,7 +28,7 @@ class MissionsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               const Text(
-                'Higher tiers earn a bonus multiplier on ad points (visual only in this version)',
+                'Tier benefits unlock as you earn more points',
                 style: TextStyle(fontSize: 12, color: AppTheme.textSecondary),
               ),
               const SizedBox(height: 16),
@@ -46,8 +46,8 @@ class MissionsScreen extends StatelessWidget {
                 name: 'Silver',
                 threshold: '500 - 1,999 pts',
                 color: 0xFFC0C0C0,
-                multiplier: '1.05x',
-                benefits: ['+5% earning rate', 'Priority redemption queue', 'Exclusive missions'],
+                multiplier: '',
+                benefits: ['Priority redemption queue', 'Exclusive missions', 'Higher daily limits (coming soon)'],
                 isCurrent: storage.levelName == 'Silver',
                 isUnlocked: storage.totalEarned >= 500,
               ),
@@ -55,8 +55,8 @@ class MissionsScreen extends StatelessWidget {
                 name: 'Gold',
                 threshold: '2,000+ pts',
                 color: 0xFFFFD700,
-                multiplier: '1.10x',
-                benefits: ['+10% earning rate', 'Instant redemption', 'VIP support channel'],
+                multiplier: '',
+                benefits: ['Instant redemption', 'VIP support channel', 'Max earning rate (coming soon)'],
                 isCurrent: storage.levelName == 'Gold',
                 isUnlocked: storage.totalEarned >= 2000,
               ),
@@ -123,6 +123,12 @@ class MissionsScreen extends StatelessWidget {
                     side: const BorderSide(color: AppTheme.error),
                   ),
                 ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'RewardLab v0.4 - Testing Version',
+                style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                textAlign: TextAlign.center,
               ),
             ],
           );
@@ -328,10 +334,11 @@ class _TierCard extends StatelessWidget {
                         ),
                       ),
                     const Spacer(),
-                    Text(
-                      multiplier,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.primary),
-                    ),
+                    if (multiplier.isNotEmpty)
+                      Text(
+                        multiplier,
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.primary),
+                      ),
                   ],
                 ),
                 Text(

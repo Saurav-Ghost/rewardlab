@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../services/storage_service.dart';
 import '../utils/theme.dart';
 
@@ -138,6 +139,7 @@ class RedeemScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(ctx);
+              HapticFeedback.mediumImpact();
               storage.redeem(v.cost, v.name);
               _showSuccess(context, v);
             },

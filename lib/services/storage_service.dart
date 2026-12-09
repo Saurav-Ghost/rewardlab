@@ -128,7 +128,7 @@ class StorageService extends ChangeNotifier {
 
   // ---- Auth (local only, multi-user) ----
   void setUsername(String name) {
-    final newName = name.trim();
+    final newName = name.trim().toLowerCase();
     if (newName.isEmpty || newName == username) return;
 
     // Save current user's data before switching (if any)
@@ -266,6 +266,10 @@ class StorageService extends ChangeNotifier {
     totalEarned += tx.amount;
     todayEarned += tx.amount;
     transactions.insert(0, tx);
+    // Cap transaction list to prevent unbounded growth
+    if (transactions.length > 500) {
+      transactions.removeLast();
+    }
     _save();
     notifyListeners();
   }
@@ -284,6 +288,9 @@ class StorageService extends ChangeNotifier {
       timestamp: DateTime.now(),
     );
     transactions.insert(0, tx);
+    if (transactions.length > 500) {
+      transactions.removeLast();
+    }
     _save();
     notifyListeners();
     return tx;

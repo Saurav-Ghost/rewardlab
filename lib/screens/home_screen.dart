@@ -54,7 +54,7 @@ class HomeScreen extends StatelessWidget {
                         onPressed: () {
                           HapticFeedback.lightImpact();
                           Share.share(
-                            'Check out RewardLab - earn rewards by watching ads and doing daily check-ins!\n\nGet it: https://github.com/Saurav-Ghost/rewardlab',
+                            'Check out RewardLab - earn rewards by watching ads and doing daily check-ins!\n\nDownload: https://saurav-ghost.github.io/rewardlab/',
                             subject: 'RewardLab - Rewards App',
                           );
                         },
