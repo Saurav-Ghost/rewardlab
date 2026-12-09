@@ -84,24 +84,29 @@ jobs:
       - name: Generate app launcher icons
         run: dart run flutter_launcher_icons
 
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Build release APK (smaller, faster install)
+        run: flutter build apk --release --split-per-abi
 
-      - name: Rename APK
+      - name: Rename APKs
         run: |
-          cp build/app/outputs/flutter-apk/app-debug.apk rewardlab-debug.apk
+          # Use arm64 as the main download (95% of modern phones)
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk rewardlab.apk
+          # Also keep arm32 for older phones
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk rewardlab-arm32.apk
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
           name: rewardlab-apk
-          path: rewardlab-debug.apk
+          path: rewardlab.apk
           retention-days: 90
 
       - name: Create Release with APK
         uses: softprops/action-gh-release@v2
         with:
-          files: rewardlab-debug.apk
+          files: |
+            rewardlab.apk
+            rewardlab-arm32.apk
           tag_name: v${{ github.run_number }}
           name: "RewardLab Latest APK"
           body: |
