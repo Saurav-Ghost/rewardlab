@@ -1,0 +1,33 @@
+name: rewardlab
+description: RewardLab - rewards app with real ads, sharing, notifications.
+publish_to: 'none'
+version: 0.4.0+4
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.2.1
+  intl: ^0.18.1
+  cupertino_icons: ^1.0.6
+  google_mobile_ads: ^5.0.0
+  share_plus: ^7.0.0
+  flutter_local_notifications: ^17.0.0
+  timezone: ^0.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon.png"
+  min_sdk_android: 21

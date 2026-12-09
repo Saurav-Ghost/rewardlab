@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RewardLab Admin - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+    <!-- Login Gate -->
+    <div id="loginGate" class="login-gate">
+        <div class="login-box">
+            <div class="login-icon">🔐</div>
+            <h2>Admin Access</h2>
+            <p>Enter password to access the dashboard</p>
+            <input type="password" id="adminPassword" placeholder="Password" class="login-input">
+            <button onclick="checkPassword()" class="btn btn-primary">Enter</button>
+            <p class="login-hint">Default password: <strong>rewardlab2024</strong></p>
+            <p class="login-error" id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard" style="display:none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <h1>RewardLab Admin</h1>
+                <span class="admin-badge">Dashboard</span>
+            </div>
+            <div class="admin-header-right">
+                <a href="index.html" class="admin-link">View Site</a>
+                <button onclick="logout()" class="btn-sm btn-outline">Logout</button>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="switchTab('users')">Testers</button>
+            <button class="tab-btn" onclick="switchTab('add')">Add Data</button>
+            <button class="tab-btn" onclick="switchTab('economics')">Economics</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="tab-overview" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon">👥</div>
+                    <div class="stat-card-value" id="totalUsers">0</div>
+                    <div class="stat-card-label">Total Testers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon">▶</div>
+                    <div class="stat-card-value" id="totalAds">0</div>
+                    <div class="stat-card-label">Total Ads Watched</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon">💰</div>
+                    <div class="stat-card-value" id="totalPoints">0</div>
+                    <div class="stat-card-label">Total Points Earned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon">🎁</div>
+                    <div class="stat-card-value" id="totalRedemptions">0</div>
+                    <div class="stat-card-label">Total Redemptions</div>
+                </div>
+            </div>
+
+            <div class="stat-card wide">
+                <h3>Revenue Estimate</h3>
+                <div class="revenue-grid">
+                    <div class="revenue-item">
+                        <span class="revenue-label">Ad revenue earned (est.)</span>
+                        <span class="revenue-value" id="estRevenue">₹0</span>
+                    </div>
+                    <div class="revenue-item">
+                        <span class="revenue-label">Points owed to users</span>
+                        <span class="revenue-value" id="pointsOwed">₹0</span>
+                    </div>
+                    <div class="revenue-item">
+                        <span class="revenue-label">Net margin</span>
+                        <span class="revenue-value" id="netMargin">₹0</span>
+                    </div>
+                </div>
+                <p class="revenue-note">Based on 0.15 per ad. This is an estimate for planning only.</p>
+            </div>
+
+            <div class="stat-card wide">
+                <h3>Daily Activity</h3>
+                <div id="dailyChart" class="daily-chart"></div>
+                <p id="noDataMessage" class="no-data">No data yet. Add tester data in the "Add Data" tab.</p>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="tab-users" class="tab-content">
+            <div class="stat-card wide">
+                <h3>Tester List</h3>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Ads Today</th>
+                                <th>Total Ads</th>
+                                <th>Balance</th>
+                                <th>Streak</th>
+                                <th>Level</th>
+                                <th>Last Active</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+                <p id="noUsersMessage" class="no-data">No testers added yet.</p>
+                <button onclick="exportCSV()" class="btn btn-secondary" style="margin-top:16px;">Export CSV</button>
+            </div>
+        </div>
+
+        <!-- Add Data Tab -->
+        <div id="tab-add" class="tab-content">
+            <div class="stat-card wide">
+                <h3>Add Tester Data</h3>
+                <p style="color:#94a3b8;margin-bottom:20px;">Enter the data you receive from testers (via screenshots or "Share My Stats").</p>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Username</label>
+                        <input type="text" id="addUsername" placeholder="e.g. tester1">
+                    </div>
+                    <div class="form-field">
+                        <label>Ads Watched Today</label>
+                        <input type="number" id="addAdsToday" placeholder="e.g. 15" min="0" max="30">
+                    </div>
+                    <div class="form-field">
+                        <label>Total Ads (All Time)</label>
+                        <input type="number" id="addTotalAds" placeholder="e.g. 150" min="0">
+                    </div>
+                    <div class="form-field">
+                        <label>Current Balance (points)</label>
+                        <input type="number" id="addBalance" placeholder="e.g. 450" min="0">
+                    </div>
+                    <div class="form-field">
+                        <label>Streak (days)</label>
+                        <input type="number" id="addStreak" placeholder="e.g. 5" min="0">
+                    </div>
+                    <div class="form-field">
+                        <label>Redemptions (count)</label>
+                        <input type="number" id="addRedemptions" placeholder="e.g. 1" min="0">
+                    </div>
+                </div>
+                <button onclick="addTester()" class="btn btn-primary" style="margin-top:16px;">Add / Update Tester</button>
+                <p id="addStatus" class="status-msg"></p>
+            </div>
+
+            <div class="stat-card wide">
+                <h3>Bulk Import (CSV)</h3>
+                <p style="color:#94a3b8;margin-bottom:12px;">Paste CSV data: username,adsToday,totalAds,balance,streak,redemptions</p>
+                <textarea id="bulkImport" class="bulk-textarea" placeholder="tester1,15,150,450,5,1&#10;tester2,30,300,800,7,2"></textarea>
+                <button onclick="bulkImport()" class="btn btn-secondary" style="margin-top:12px;">Import</button>
+            </div>
+        </div>
+
+        <!-- Economics Tab -->
+        <div id="tab-economics" class="tab-content">
+            <div class="stat-card wide">
+                <h3>Profit Calculator</h3>
+                <p style="color:#94a3b8;margin-bottom:20px;">See if your economics work. Adjust the numbers to test different scenarios.</p>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Number of active users</label>
+                        <input type="number" id="calcUsers" value="100" min="1">
+                    </div>
+                    <div class="form-field">
+                        <label>Avg ads per user per day</label>
+                        <input type="number" id="calcAds" value="20" min="0" max="30">
+                    </div>
+                    <div class="form-field">
+                        <label>Revenue per ad (₹)</label>
+                        <input type="number" id="calcRevenue" value="0.15" step="0.01" min="0">
+                    </div>
+                    <div class="form-field">
+                        <label>Points per ad</label>
+                        <input type="number" id="calcPoints" value="10" min="1">
+                    </div>
+                </div>
+                <button onclick="calculateEconomics()" class="btn btn-primary" style="margin-top:16px;">Calculate</button>
+            </div>
+
+            <div id="calcResults" class="stat-card wide" style="display:none;">
+                <h3>Results</h3>
+                <div class="calc-results">
+                    <div class="calc-row"><span>Daily revenue:</span><strong id="calcDailyRevenue">₹0</strong></div>
+                    <div class="calc-row"><span>Daily payout (points):</span><strong id="calcDailyPayout">₹0</strong></div>
+                    <div class="calc-row"><span>Daily margin:</span><strong id="calcDailyMargin">₹0</strong></div>
+                    <div class="calc-row"><span>Monthly margin:</span><strong id="calcMonthlyMargin">₹0</strong></div>
+                    <div class="calc-row"><span>30-day float needed:</span><strong id="calcFloat">₹0</strong></div>
+                    <div class="calc-row highlight"><span>Profitable?</span><strong id="calcProfitable">—</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
