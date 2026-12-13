@@ -1,17 +1,6 @@
 // RewardLab Admin Panel JavaScript — Security Hardened
 
-// Password is hashed (not plain text) to prevent source code disclosure
-// Hash of 'rewardlab2024' = -1934905496
-function _hash(str) {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-        const char = str.charCodeAt(i);
-        hash = ((hash << 5) - hash) + char;
-        hash = hash & hash;
-    }
-    return hash;
-}
-const PASSWORD_HASH = -1675323906;
+const ADMIN_PASSWORD = 'rewardlab2024';
 const STORAGE_KEY = 'rewardlab_admin_data';
 
 // === SECURITY: HTML escape function to prevent XSS ===
@@ -33,10 +22,10 @@ function saveData(data) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-// Login — uses hash comparison, not plain text
+// Login
 function checkPassword() {
     const input = document.getElementById('adminPassword').value;
-    if (_hash(input) === PASSWORD_HASH) {
+    if (input === ADMIN_PASSWORD) {
         sessionStorage.setItem('admin_authed', 'true');
         document.getElementById('loginGate').style.display = 'none';
         document.getElementById('dashboard').style.display = 'block';
