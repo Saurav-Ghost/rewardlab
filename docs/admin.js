@@ -11,7 +11,7 @@ function _hash(str) {
     }
     return hash;
 }
-const PASSWORD_HASH = -1934905496;
+const PASSWORD_HASH = -1675323906;
 const STORAGE_KEY = 'rewardlab_admin_data';
 
 // === SECURITY: HTML escape function to prevent XSS ===
