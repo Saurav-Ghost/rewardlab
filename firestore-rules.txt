@@ -1,0 +1,22 @@
+// RewardLab Firestore Security Rules
+// Copy and paste these into Firebase Console:
+// Build → Firestore Database → Rules → paste → Publish
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection — each user's data
+    match /users/{username} {
+      // For testing: allow read/write to all
+      // When you enable Authentication, change to:
+      // allow read, write: if request.auth != null;
+      allow read, write: if true;
+
+      // Transactions subcollection
+      match /transactions/{txId} {
+        allow read, write: if true;
+      }
+    }
+  }
+}
