@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "424710047491",
+    "project_id": "rewardlab-dd834",
+    "storage_bucket": "rewardlab-dd834.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:424710047491:android:a9af54d18c3a9b1c760b36",
+        "android_client_info": {
+          "package_name": "com.rewardlab.rewardlab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqAbPaCchOrZOZJYv32GVQDqyq46F9xeQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
